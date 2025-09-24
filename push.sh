@@ -5,5 +5,5 @@ echo "SCRIPT_DIR: $SCRIPT_DIR"
 
 git add .
 git commit -m "push by push.sh"
-git push origin fork
+git push originSeek fork
 git status
