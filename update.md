@@ -9,3 +9,21 @@
 1. 修改 build/conf/bblayers.conf 中的 BBLAYERS 参数，增加 meta-custom 层，用于自定义配置
 2. 修改 local.conf
 3. 新增 meta-custom 目录，用于自定义配置
+4. 改成 git协议
+```
+remotes = [
+    {"name": "yocto", "url": "git://git.yoctoproject.org"},
+    {"name": "openembedded", "url": "git://git.openembedded.org"},
+    {"name": "github", "url": "https://github.com"},
+    {"name": "github-ssh", "url": "ssh://git@github.com"},
+]
+```
+改成
+```
+remotes = [
+    {"name": "yocto", "url": "git://git.yoctoproject.org"},
+    {"name": "openembedded", "url": "git://git.openembedded.org"},
+    {"name": "github", "url": "ssh://git@github.com"},
+    {"name": "github-ssh", "url": "ssh://git@github.com"},
+]
+```
