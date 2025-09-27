@@ -54,8 +54,8 @@ IMAGE_INSTALL:append = " \
     libnfc-nci-dev \
     run-postinsts \
     run-postinsts-dev \
-#    everest-cmake-dev \
 "
+#    everest-cmake-dev \
 
 # Not sure if needed
 DISABLE_SPLASH = "1"
