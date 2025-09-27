@@ -48,6 +48,15 @@ CORE_IMAGE_EXTRA_INSTALL += "\
 COMPATIBLE_MACHINE = "^rpi$"
 IMAGE_INSTALL:append = " packagegroup-rpi-test"
 
+## 修复问题
+IMAGE_INSTALL:append = " \
+    libnfc-nci \
+    libnfc-nci-dev \
+    run-postinsts \
+    run-postinsts-dev \
+    everest-cmake-dev \
+"
+
 # Not sure if needed
 DISABLE_SPLASH = "1"
 DISABLE_RPI_BOOT_LOGO = "1"
