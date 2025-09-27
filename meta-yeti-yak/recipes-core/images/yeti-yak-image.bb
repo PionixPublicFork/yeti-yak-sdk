@@ -52,7 +52,7 @@ IMAGE_INSTALL:append = " packagegroup-rpi-test"
 DISABLE_SPLASH = "1"
 DISABLE_RPI_BOOT_LOGO = "1"
 
-IMAGE_INSTALL:remove = " psplash"
+IMAGE_INSTALL:remove = " psplash libnfc-nci-dev"
 IMAGE_FEATURES:remove = " splash "
 
 WKS_FILE="sdimage-raspberrypi.wks"
