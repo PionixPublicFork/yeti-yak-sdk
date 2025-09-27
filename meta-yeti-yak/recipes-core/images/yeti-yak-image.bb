@@ -57,3 +57,10 @@ IMAGE_FEATURES:remove = " splash "
 
 WKS_FILE="sdimage-raspberrypi.wks"
 ENABLE_UART="1"
+
+# 试试
+IMAGE_INSTALL:append= " \
+    libnfc-nci \
+    run-postinsts \
+    everest-cmake-dev \
+"
