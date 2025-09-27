@@ -62,5 +62,4 @@ ENABLE_UART="1"
 IMAGE_INSTALL:append= " \
     libnfc-nci \
     run-postinsts \
-    everest-cmake-dev \
 "
