@@ -59,11 +59,5 @@ WKS_FILE="sdimage-raspberrypi.wks"
 ENABLE_UART="1"
 
 # 试试去掉
-# IMAGE_INSTALL:remove = " libnfc-nci-dev"
-# IMAGE_INSTALL:remove = " run-postinsts-dev"
-IMAGE_INSTALL += " \
-    libnfc-nci \
-    libnfc-nci-dev \
-    run-postinsts \
-    run-postinsts-dev \
-"
+IMAGE_INSTALL:remove = " libnfc-nci-dev"
+IMAGE_INSTALL:remove = " run-postinsts-dev"
