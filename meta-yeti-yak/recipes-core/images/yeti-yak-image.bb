@@ -55,7 +55,6 @@ IMAGE_INSTALL:append = " \
     run-postinsts \
     run-postinsts-dev \
 "
-#    everest-cmake-dev \
 
 # Not sure if needed
 DISABLE_SPLASH = "1"
