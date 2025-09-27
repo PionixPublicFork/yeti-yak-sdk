@@ -52,12 +52,9 @@ IMAGE_INSTALL:append = " packagegroup-rpi-test"
 DISABLE_SPLASH = "1"
 DISABLE_RPI_BOOT_LOGO = "1"
 
-IMAGE_INSTALL:remove = " psplash"
+# 试试去掉  libnfc-nci-dev run-postinsts-dev
+IMAGE_INSTALL:remove = " psplash libnfc-nci-dev run-postinsts-dev"
 IMAGE_FEATURES:remove = " splash "
 
 WKS_FILE="sdimage-raspberrypi.wks"
 ENABLE_UART="1"
-
-# 试试去掉
-IMAGE_INSTALL:remove += " libnfc-nci-dev"
-IMAGE_INSTALL:remove += " run-postinsts-dev"
