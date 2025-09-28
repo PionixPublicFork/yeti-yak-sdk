@@ -8,4 +8,6 @@ branch=release/kirkstone/fork/2025.4.1
 git add .
 git commit -m "push by push.sh"
 git push originSeek $branch
+
 git status
+git rev-parse HEAD
