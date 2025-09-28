@@ -52,7 +52,7 @@ layers = [
         "remote": "github",
     },
     {
-        "rev": "5e846c5177d942a32f65d92619fb1415350fe0ee",
+        "rev": "3d9740a10eb0ce76d88be6d5568ba8586c631a00",
         "branch": "release/kirkstone/fork/2025.4.1",
         "repo": "EVerestSeek/meta-everest",
         "path": "meta-everest",
