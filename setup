@@ -52,8 +52,8 @@ layers = [
         "remote": "github",
     },
     {
-        "rev": "3d9740a10eb0ce76d88be6d5568ba8586c631a00",
-        "branch": "release/kirkstone/fork/2025.4.1",
+        "rev": "c96e91a146292c3a04b2a442b64dc9d0eb708a09",
+        "branch": "fix_autocharge",
         "repo": "EVerestSeek/meta-everest",
         "path": "meta-everest",
         "remote": "github",
