@@ -52,7 +52,7 @@ layers = [
         "remote": "github",
     },
     {
-        "rev": "54e54fd07f77b56913aa1068fe26960c03ee1d23",
+        "rev": "52a10798a265c0f344c78a86f1ab0bc346af3d7f",
         "branch": "fix-autocharge-log",
         "repo": "EVerestSeek/meta-everest",
         "path": "meta-everest",
