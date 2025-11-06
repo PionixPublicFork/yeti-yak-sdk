@@ -58,6 +58,13 @@ layers = [
         "path": "meta-everest",
         "remote": "github",
     },
+    {
+        "rev": "5cbce9e9bdb53fccdf092b98ffec2eb4c7b9b3c8",
+        "branch": "kirkstone",
+        "repo": "meta-flutter/meta-flutter",
+        "path": "meta-flutter",
+        "remote": "github",
+    },
 ]
 
 import os
