@@ -1,0 +1,1 @@
+git log --pretty=format:"%h %ad | %s%d [%an]" --date=short -n 10
