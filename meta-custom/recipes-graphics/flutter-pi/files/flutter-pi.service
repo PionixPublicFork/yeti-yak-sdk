@@ -1,0 +1,35 @@
+[Unit]
+Description=Flutter-Pi Application
+After=network.target graphical.target
+Wants=network.target
+
+[Service]
+Type=simple
+# 这里需要替换为实际的Flutter应用路径
+ExecStart=/usr/bin/flutter-pi /opt/flutter-app
+
+# 设置环境变量
+Environment="LD_LIBRARY_PATH=/usr/lib"
+Environment="HOME=/root"
+
+# 配置重启策略
+Restart=on-failure
+RestartSec=5
+
+# 配置日志
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=flutter-pi
+
+# 以root用户运行（可以根据需要修改）
+User=root
+Group=root
+
+# 提高进程优先级
+Nice=-10
+
+# 限制资源使用
+LimitNOFILE=4096
+
+[Install]
+WantedBy=multi-user.target
