@@ -17,6 +17,7 @@ DEPENDS = " \
     harfbuzz \
     libxkbcommon \
     libdrm \
+    flutter-engine \
 "
 
 S = "${WORKDIR}/git"
@@ -32,6 +33,8 @@ EXTRA_OECMAKE = " \
     -DFLUTTER_PI_ENABLE_DRM=ON \
     -DUSE_SYSTEM_LIBS=ON \
     -DCMAKE_TOOLCHAIN_FILE=${CMAKE_TOOLCHAIN_FILE} \
+    -DFLUTTER_ENGINE_PATH=${STAGING_DIR_TARGET}${libdir} \
+    -DFLUTTER_INCLUDE_PATH=${STAGING_DIR_TARGET}${includedir}/flutter \
 "
 
 inherit cmake systemd
@@ -58,10 +61,13 @@ RDEPENDS_${PN} += " \
     libxkbcommon \
     libdrm \
     font-roboto \
+    flutter-engine \
 "
 
 # 配置安装路径
 FILES_${PN} += " \
     ${bindir}/flutter-pi \
-    ${libdir}/libflutter-engine.so \
+    ${sysconfdir}/flutter-pi/* \
+    ${systemd_system_unitdir}/flutter-pi.service \
+    /opt/flutter-app/* \
 "

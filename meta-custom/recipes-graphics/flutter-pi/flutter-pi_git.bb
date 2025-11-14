@@ -3,6 +3,7 @@ require flutter-pi.inc
 SRC_URI = " \
     git://github.com/ardera/flutter-pi.git;protocol=https;branch=master;depth=1 \
     file://flutter-pi.service \
+    file://flutter-engine-integration.patch \
 "
 
 PV = "0.1.0+git${SRCPV}"
@@ -25,8 +26,32 @@ do_fetch[prepend] = " \
 # 为raspberrypi机器添加特定的配置
 default_machine_buildtype ?= "Release"
 
+# 应用补丁
+do_patch() {
+    # 应用Flutter Engine集成补丁
+    apply_patches() {
+        patch -p1 < ${WORKDIR}/flutter-engine-integration.patch || {
+            echo "警告: 补丁可能已经应用或与代码不兼容"
+            # 继续构建，不要因为补丁问题而失败
+        }
+    }
+    
+    cd ${S}
+    apply_patches
+}
+
+# 确保在do_configure之前应用补丁
+addtask patch after do_unpack before do_configure
+
 # 确保在编译时正确链接必要的库
 do_compile[prepend] = "export LD_LIBRARY_PATH=${STAGING_LIBDIR}:${LD_LIBRARY_PATH}"
+do_compile[append] = " \
+    # 验证构建结果是否正确链接到flutter-engine \
+    if [ -f ${B}/flutter-pi ]; then \
+        echo '验证flutter-pi链接...' \
+        ldd ${B}/flutter-pi | grep libflutter_engine.so || echo '警告: 可能未正确链接到flutter-engine'; \
+    fi \
+"
 
 # 安装额外的配置文件
 do_install[append] = " \

@@ -1,0 +1,59 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1,5 +1,5 @@
+ cmake_minimum_required(VERSION 3.10)
+-project(flutter-pi)
++project(flutter-pi C)
+ 
+ # Configure build type
+ if(NOT CMAKE_BUILD_TYPE)
+@@ -18,6 +18,16 @@ if(NOT DEFINED FLUTTER_PI_INSTALL_PREFIX)
+   set(FLUTTER_PI_INSTALL_PREFIX "${CMAKE_INSTALL_PREFIX}")
+ endif()
+ 
++# Flutter Engine 配置
++if(NOT DEFINED FLUTTER_ENGINE_PATH)
++  set(FLUTTER_ENGINE_PATH "/usr/lib")
++endif()
++
++if(NOT DEFINED FLUTTER_INCLUDE_PATH)
++  set(FLUTTER_INCLUDE_PATH "/usr/include/flutter")
++endif()
++
++message(STATUS "使用Flutter Engine路径: ${FLUTTER_ENGINE_PATH}")
+ # Options
+ option(FLUTTER_PI_ENABLE_X11 "Enable X11 support" ON)
+ option(FLUTTER_PI_ENABLE_DRM "Enable DRM/KMS support" ON)
+@@ -124,8 +134,14 @@ if(FLUTTER_PI_ENABLE_VULKAN)
+   target_compile_definitions(flutter-pi PRIVATE ENABLE_VULKAN=1)
+ endif()
+ 
+-# 搜索并链接Flutter Engine
+-find_library(FLUTTER_ENGINE_LIB NAMES flutter-engine libflutter-engine.so)
++# 添加Flutter Engine头文件路径
++target_include_directories(flutter-pi PRIVATE "${FLUTTER_INCLUDE_PATH}")
++
++# 链接Flutter Engine库
++find_library(FLUTTER_ENGINE_LIB 
++    NAMES flutter_engine libflutter_engine.so 
++    PATHS "${FLUTTER_ENGINE_PATH}" 
++    REQUIRED)
+ 
+ if(FLUTTER_ENGINE_LIB)
+   message(STATUS "找到Flutter Engine: ${FLUTTER_ENGINE_LIB}")
+@@ -133,6 +149,8 @@ if(FLUTTER_ENGINE_LIB)
+ else()
+   message(FATAL_ERROR "找不到Flutter Engine库")
+ endif()
++
++target_link_directories(flutter-pi PRIVATE "${FLUTTER_ENGINE_PATH}")
+ 
+ # 链接所有必要的库
+ target_link_libraries(flutter-pi 
+@@ -140,4 +158,4 @@ target_link_libraries(flutter-pi 
+   ${XKBCOMMON_LIBRARIES}
+   ${DRM_LIBRARIES}
+   ${FLUTTER_ENGINE_LIB}
+-)
+\ No newline at end of file
++)

@@ -1,35 +1,43 @@
 [Unit]
-Description=Flutter-Pi Application
+Description=Flutter-Pi Application with Flutter Engine
 After=network.target graphical.target
 Wants=network.target
+Documentation=https://github.com/ardera/flutter-pi
 
 [Service]
 Type=simple
-# 这里需要替换为实际的Flutter应用路径
+# Flutter应用执行命令
 ExecStart=/usr/bin/flutter-pi /opt/flutter-app
 
-# 设置环境变量
-Environment="LD_LIBRARY_PATH=/usr/lib"
+# 设置环境变量以确保Flutter Engine正确加载
+Environment="LD_LIBRARY_PATH=/usr/lib:/usr/lib64"
 Environment="HOME=/root"
+Environment="FLUTTER_ENGINE_PATH=/usr/lib/libflutter_engine.so"
+Environment="ICU_DATA_PATH=/usr/share/flutter/icudtl.dat"
 
 # 配置重启策略
 Restart=on-failure
 RestartSec=5
+
+# 设置工作目录
+WorkingDirectory=/opt/flutter-app
 
 # 配置日志
 StandardOutput=journal
 StandardError=journal
 SyslogIdentifier=flutter-pi
 
-# 以root用户运行（可以根据需要修改）
+# 运行用户和组
 User=root
 Group=root
 
-# 提高进程优先级
+# 提高进程优先级以获得更好的性能
 Nice=-10
 
-# 限制资源使用
-LimitNOFILE=4096
+# 配置资源限制
+LimitNOFILE=8192
+LimitSTACK=8388608
 
 [Install]
 WantedBy=multi-user.target
+Also=graphical.target
