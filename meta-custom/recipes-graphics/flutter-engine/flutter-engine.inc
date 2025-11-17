@@ -25,7 +25,7 @@ S = "${WORKDIR}/git"
 B = "${S}/out/embedded-linux-${default_buildtype}"
 
 # Flutter引擎版本
-FLUTTER_ENGINE_VERSION ?= "3.19.6"
+FLUTTER_ENGINE_VERSION ?= "3.27.4"
 
 # 构建优化设置
 PARALLEL_MAKE = "-j${BB_NUMBER_THREADS}"
