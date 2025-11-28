@@ -11,3 +11,7 @@ SRC_URI:append = " \
 
 PACKAGE_ARCH = "${MACHINE_ARCH}"
 
+# 为64位架构指定正确的内核镜像格式
+KERNEL_IMAGETYPE:aarch64 = "Image"
+KERNEL_DEFCONFIG:aarch64 = "bcm2711_defconfig"
+

@@ -41,7 +41,7 @@ dtoverlay=i2c-rtc,pcf85063,i2c_csi_dsi,addr=0x51
 dtparam=ant2
 
 [all]
-arm_64bit=0
+arm_64bit=1
 dtoverlay=disable-bt
 enable_uart=1
 dtoverlay=qca7000,speed=12000000

@@ -45,7 +45,7 @@ CORE_IMAGE_EXTRA_INSTALL += "\
         fbida \
 	"
 
-COMPATIBLE_MACHINE = "^rpi$"
+COMPATIBLE_MACHINE = "^rpi|^raspberrypi4|^raspberrypi4-64$"
 IMAGE_INSTALL:append = " packagegroup-rpi-test"
 
 # Not sure if needed
