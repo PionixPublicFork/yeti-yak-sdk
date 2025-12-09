@@ -7,7 +7,6 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=49fada46694956cdf2fc0292d72d888c"
 
 DEPENDS = " \
     cmake-native \
-    libx11 \
     mesa \
     libinput \
     systemd \
@@ -17,6 +16,7 @@ DEPENDS = " \
     harfbuzz \
     libxkbcommon \
     libdrm \
+    flutter-engine \
 "
 
 S = "${WORKDIR}/git"
@@ -28,7 +28,7 @@ EXTRA_OECMAKE = " \
     -DCMAKE_BUILD_TYPE=Release \
     -DFLUTTER_PI_INSTALL_PREFIX=${prefix} \
     -DFLUTTER_PI_ENABLE_SYSTEMD=ON \
-    -DFLUTTER_PI_ENABLE_X11=ON \
+    -DFLUTTER_PI_ENABLE_X11=OFF \
     -DFLUTTER_PI_ENABLE_DRM=ON \
     -DUSE_SYSTEM_LIBS=ON \
     -DCMAKE_TOOLCHAIN_FILE=${CMAKE_TOOLCHAIN_FILE} \
@@ -58,10 +58,10 @@ RDEPENDS_${PN} += " \
     libxkbcommon \
     libdrm \
     font-roboto \
+    flutter-engine \
 "
 
 # 配置安装路径
 FILES_${PN} += " \
     ${bindir}/flutter-pi \
-    ${libdir}/libflutter-engine.so \
 "
