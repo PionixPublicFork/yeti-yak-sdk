@@ -37,3 +37,5 @@ build/conf/templateconf.cfg
 *.exe
 *.out
 *.app
+
+/display-app
